@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperPrep · PSCA Practice</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="papers.js" defer></script>
+  <script src="psca-2024.js" defer></script>
+  <script src="mock-papers.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="papers" viewBox="0 0 24 24"><path d="M8 5V4a2 2 0 0 1 2-2h6l5 5v9a2 2 0 0 1-2 2h-1M15 2v6h6"/><rect x="3" y="6" width="13" height="16" rx="2"/><path d="M7 11h5m-5 4h5"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2v6h6M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM8 12h8m-8 4h6"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M10 6h11m-11 6h11m-11 6h11M3 5.5 4.5 7 7 4M3 11.5 4.5 13 7 10M3 17.5 4.5 19 7 16"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.5"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 8 3-4"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="3.6"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V4c5-4 9 4 15 0v11c-6 4-10-4-15 0"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap row">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38">
+          <rect x="5" y="6" width="26" height="31" rx="6" transform="rotate(-12 18 21)" fill="#aba5ff"/>
+          <rect x="10" y="2" width="27" height="33" rx="6" fill="#5747e6"/>
+          <path d="M17 10h13m-13 5h9m-8 9 3 3 7-7" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        Paper<span>Prep</span>
+      </div>
+      <div class="actions">
+        <button id="library" class="plain" aria-label="My papers" title="My papers" hidden><svg><use href="#papers"/></svg><span>My papers</span></button>
+        <button id="import" class="outline" aria-label="Upload paper" title="Upload paper"><svg><use href="#upload"/></svg><span>Upload paper</span></button>
+        <button id="theme" class="plain icon" aria-label="Toggle dark mode" title="Toggle dark mode"><svg><use href="#moon"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="picker" aria-labelledby="pickerTitle">
+      <div class="row">
+        <h1 id="pickerTitle">Choose a paper</h1>
+        <div class="picker-actions">
+          <button class="outline" id="typing"><svg><use href="#watch"/></svg>Typing practice</button>
+          <button class="outline" id="combine"><svg><use href="#papers"/></svg>Combine papers</button>
+        </div>
+      </div>
+      <div id="paperList"></div>
+    </section>
+    <div class="intro row" id="intro" hidden>
+      <div>
+        <h1 id="title"></h1>
+        <div class="meta">
+          <span><svg><use href="#doc"/></svg><span id="subtitle"></span></span>
+          <span><svg><use href="#list"/></svg><span id="count"></span></span>
+          <span><svg><use href="#clock"/></svg><span id="duration"></span></span>
+          <button class="plain link" id="pattern"><svg><use href="#info"/></svg>Paper pattern</button>
+        </div>
+      </div>
+      <div class="timer" id="timer">
+        <svg><use href="#watch"/></svg><span id="time" role="timer" aria-label="Time remaining">02:00:00</span>
+        <button class="plain icon" id="pauseButton" title="Pause test" aria-label="Pause test"><svg><use href="#pause"/></svg></button>
+      </div>
+      <button class="primary" id="retake" hidden>Retake paper</button>
+    </div>
+    <p id="storageWarning" role="alert" hidden>Browser storage is unavailable. Keep this tab open to keep your progress.</p>
+
+    <section id="exam" aria-label="Practice test" hidden>
+      <nav id="sections" aria-label="Paper sections"></nav>
+      <select id="mobileSections" aria-label="Paper section"></select>
+      <div class="layout">
+        <article class="card question" id="questionCard">
+          <div class="row">
+            <div class="counter" aria-live="polite"><strong id="number"></strong> <span id="total"></span></div>
+            <button class="plain" id="mark" aria-label="Mark for review" aria-pressed="false"><svg><use href="#flag"/></svg><span>Mark for review</span></button>
+          </div>
+          <p class="passage" id="passage" hidden></p>
+          <h2 id="prompt" dir="auto"></h2>
+          <p id="urdu" lang="ur" dir="rtl"></p>
+          <div id="options" role="group" aria-labelledby="prompt"></div>
+          <div class="row controls">
+            <button class="outline" id="previous"><svg class="back"><use href="#arrow"/></svg>Previous</button>
+            <button class="plain link" id="clear" hidden>Clear<span> answer</span></button>
+            <button class="primary" id="next"><span>Next</span><svg><use href="#arrow"/></svg></button>
+          </div>
+        </article>
+        <aside class="card navigator">
+          <h2><svg><use href="#grid"/></svg>Question navigator</h2>
+          <div class="row progress-text"><span id="answered"></span><strong id="percent"></strong></div>
+          <progress id="progress" aria-label="Answered questions" value="0" max="100"></progress>
+          <div class="row subject"><h3 id="subject"></h3><span id="range"></span></div>
+          <div id="numbers" aria-label="Jump to question"></div>
+          <div class="legend">
+            <span><i class="current"></i>Current</span>
+            <span><i class="answered"></i>Answered</span>
+            <span><i></i>Unanswered</span>
+            <span><i class="marked"></i>Marked</span>
+          </div>
+          <button class="submit" id="submit"><svg><use href="#check"/></svg>Submit paper</button>
+        </aside>
+      </div>
+      <div class="shortcuts">
+        <span><kbd>A</kbd>–<kbd>D</kbd> Select answer</span>
+        <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+        <span><kbd>F</kbd> Mark for review</span>
+      </div>
+    </section>
+
+    <section id="results" hidden>
+      <div class="card summary">
+        <h2 id="score" tabindex="-1"></h2>
+        <p id="resultInfo"></p>
+        <button id="typeAfter" class="plain link" hidden>Practise typing separately</button>
+        <div id="breakdown"></div>
+      </div>
+      <div class="row review-head">
+        <h2>Answer review</h2>
+        <div class="filters">
+          <select id="filterSubject" aria-label="Filter by section"></select>
+          <select id="filter" aria-label="Filter answers">
+            <option value="all">All questions</option>
+            <option value="missed">Wrong &amp; skipped</option>
+            <option value="wrong">Wrong</option>
+            <option value="skipped">Skipped</option>
+            <option value="right">Correct</option>
+            <option value="marked">Marked</option>
+          </select>
+        </div>
+      </div>
+      <div id="review"></div>
+    </section>
+    <noscript>Enable JavaScript to attempt this paper.</noscript>
+  </main>
+
+  <dialog id="popup" aria-labelledby="popupTitle">
+    <div class="row">
+      <h2 id="popupTitle"></h2>
+      <button class="plain icon" id="closePopup" aria-label="Close"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="popupContent"></div>
+    <div id="popupActions" class="actions"></div>
+  </dialog>
+</body>
+</html>
